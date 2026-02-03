@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bino WhatsApp Search</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="chat-box">
+    <h3>Bino Search (Demo)</h3>
+
+    {% if query %}
+        <div class="user-msg">{{ query }}</div>
+        <div class="bot-msg">
+            {% for r in results %}
+                <p>• {{ r }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        <input type="text" name="message" placeholder="Type your search..." required>
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+</body>
+</html>
